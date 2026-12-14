@@ -4,8 +4,4 @@ Saját tervezésű LEGO csibe, amely a szárnyaival egy rózsaszín szívet fog.
 
 ## Építési útmutató
 
-Az útmutató (PDF) hamarosan felkerül ide.
-
-## Alkatrészek
-
-152 elem, a lista az útmutatóval együtt érkezik.
+[LEGO-csibe-utmutato.pdf](LEGO-csibe-utmutato.pdf) – 57 oldal, lépésről lépésre.
