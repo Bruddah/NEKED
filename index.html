@@ -11,8 +11,8 @@
     --afonya: #8e1b2a;      /* alaplap */
     --afonya-sotet: #6f1220;
     --ho: #fff8f0;
-    --sziv: #f6a9c6;        /* a csibe szíve */
-    --csibe: #ffd23f;
+    --sziv: #f6a9c6;        
+    --sarga: #ffd23f;
     --fenyo: #1f5b3a;
     --tinta: #3a0d16;
     --csap: 30px;
@@ -36,7 +36,7 @@
   .egosor { position: fixed; inset: 0 0 auto 0; height: 46px; display: flex; justify-content: space-around; align-items: flex-end; padding: 0 6px; pointer-events: none; z-index: 3; }
   .egosor::before { content: ""; position: absolute; left: -5%; right: -5%; top: -34px; height: 60px; border-bottom: 3px solid #2a070d; border-radius: 0 0 50% 50%; }
   .ego { width: 18px; height: 18px; border-radius: 50%; margin-bottom: 4px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 0 14px currentColor; background: currentColor; animation: pislog 2.4s ease-in-out infinite; }
-  .ego:nth-child(4n+1) { color: var(--csibe); }
+  .ego:nth-child(4n+1) { color: var(--sarga); }
   .ego:nth-child(4n+2) { color: var(--sziv); animation-delay: .6s; margin-bottom: 10px; }
   .ego:nth-child(4n+3) { color: #7fe3a6; animation-delay: 1.2s; margin-bottom: 14px; }
   .ego:nth-child(4n)   { color: var(--ho); animation-delay: 1.8s; margin-bottom: 9px; }
@@ -63,7 +63,6 @@
   .lap.aktiv { display: block; animation: bepattan .35s cubic-bezier(.2,1.4,.4,1); }
   @keyframes bepattan { from { transform: translateY(14px) scale(.97); opacity: 0; } }
 
-  .keszlet { font-size: 1rem; font-weight: 700; color: var(--fenyo); margin: 0 0 4px; }
   h1 { font-size: clamp(1.9rem, 8.4vw, 2.5rem); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.01em; }
   .felvezetes { font-size: 1.05rem; margin: 0 0 6px; color: #6b3a44; }
   .kerdes { font-size: clamp(2.3rem, 11vw, 3.2rem); line-height: 1.05; font-weight: 800; margin: 0 0 6px; color: var(--afonya); }
@@ -75,13 +74,13 @@
   .gomb {
     position: relative; font: inherit; font-weight: 800; font-size: 1.25rem; color: var(--tinta);
     border: 0; border-radius: 8px; padding: 16px 26px; min-width: 124px; min-height: 58px; cursor: pointer;
-    background: var(--csibe); box-shadow: 0 7px 0 #c99a12; touch-action: manipulation;
+    background: var(--sarga); box-shadow: 0 7px 0 #c99a12; touch-action: manipulation;
     transition: transform .08s, box-shadow .08s;
   }
   .gomb::before {
     content: ""; position: absolute; left: 12px; right: 12px; top: -9px; height: 9px;
     background: radial-gradient(ellipse at 50% 100%, currentColor 0 66%, transparent 68%) center / 34px 9px repeat-x;
-    color: var(--csibe);
+    color: var(--sarga);
   }
   .gomb:active { transform: translateY(5px); box-shadow: 0 2px 0 #c99a12; }
   .gomb:focus-visible { outline: 4px solid var(--fenyo); outline-offset: 5px; }
@@ -125,7 +124,6 @@
   <div class="kocka">
 
     <section class="lap aktiv" id="lap-kerdes" aria-live="polite">
-      <p class="keszlet">LEGO csibe</p>
       <h1>Összerakási útmutató</h1>
       <p class="felvezetes" id="felvezetes">Mielőtt kinyitod, egy kérdés:</p>
       <p class="kerdes" id="kerdes">Szeretsz?</p>
@@ -149,20 +147,20 @@
       <div class="sziv dobog" id="sziv2" aria-hidden="true"></div>
       <p class="szeretlek">Szeretlek</p>
       <p class="visszaszamlalo">Az útmutató <b id="szam">5</b> másodperc múlva megnyílik.</p>
-      <a class="most" href="LEGO-csibe-utmutato.pdf">Megnyitás most</a>
+      <a class="most" href="utmutato.pdf">Megnyitás most</a>
     </section>
 
-    <noscript><p><a href="LEGO-csibe-utmutato.pdf">Az útmutató megnyitása (PDF)</a></p></noscript>
+    <noscript><p><a href="utmutato.pdf">Az útmutató megnyitása (PDF)</a></p></noscript>
   </div>
 </main>
 
 <script>
 (function () {
-  var PDF = "LEGO-csibe-utmutato.pdf";
+  var PDF = "utmutato.pdf";
   var nyugodt = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
 
-  // csapokból kirakott szív: r = rózsaszín, p = piros közép (mint a csibe szíve)
+  // csapokból kirakott szív: r = rózsaszín, p = piros közép
   var MINTA = [
     ".rr.rr.",
     "rrrrrrr",
