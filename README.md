@@ -1,6 +1,6 @@
 # Összerakási útmutató
 
-**[Az útmutató megnyitása PDF-ben (57 oldal)](https://bruddah.github.io/LEGO-CSIBE/utmutato.pdf)**
+**[Az útmutató megnyitása PDF-ben (57 oldal)](https://bruddah.github.io/NEKED/utmutato.pdf)**
 
 Az oldalak itt lejjebb képként is végignézhetők.
 
