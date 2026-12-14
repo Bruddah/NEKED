@@ -4,7 +4,7 @@ Saját tervezésű LEGO csibe, amely a szárnyaival egy rózsaszín szívet fog.
 
 ## Építési útmutató
 
-**[Az útmutató megnyitása PDF-ben (57 oldal)](https://bruddah.github.io/lego-csibe/LEGO-csibe-utmutato.pdf)**
+**[Az útmutató megnyitása PDF-ben (57 oldal)](https://bruddah.github.io/LEGO-CSIBE/LEGO-csibe-utmutato.pdf)**
 
 Az oldalak itt lejjebb képként is végignézhetők.
 
