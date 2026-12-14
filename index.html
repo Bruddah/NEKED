@@ -2,14 +2,291 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LEGO csibe – építési útmutató</title>
-<meta http-equiv="refresh" content="0; url=LEGO-csibe-utmutato.pdf">
-<script>location.replace("LEGO-csibe-utmutato.pdf");</script>
-<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;text-align:center;padding:3em 1em;color:#222}a{font-size:1.3em}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8e1b2a">
+<title>Összerakási útmutató</title>
+<style>
+  :root {
+    --afonya: #8e1b2a;      /* alaplap */
+    --afonya-sotet: #6f1220;
+    --ho: #fff8f0;
+    --sziv: #f6a9c6;        /* a csibe szíve */
+    --csibe: #ffd23f;
+    --fenyo: #1f5b3a;
+    --tinta: #3a0d16;
+    --csap: 30px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--tinta);
+    background-color: var(--afonya);
+    /* LEGO alaplap: csapok rácsa */
+    background-image:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,.16) 0 22%, transparent 23%),
+      radial-gradient(circle at 50% 50%, var(--afonya) 0 36%, var(--afonya-sotet) 37% 41%, transparent 42%);
+    background-size: var(--csap) var(--csap);
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* égősor kerek LEGO-lapokból */
+  .egosor { position: fixed; inset: 0 0 auto 0; height: 46px; display: flex; justify-content: space-around; align-items: flex-end; padding: 0 6px; pointer-events: none; z-index: 3; }
+  .egosor::before { content: ""; position: absolute; left: -5%; right: -5%; top: -34px; height: 60px; border-bottom: 3px solid #2a070d; border-radius: 0 0 50% 50%; }
+  .ego { width: 18px; height: 18px; border-radius: 50%; margin-bottom: 4px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 0 14px currentColor; background: currentColor; animation: pislog 2.4s ease-in-out infinite; }
+  .ego:nth-child(4n+1) { color: var(--csibe); }
+  .ego:nth-child(4n+2) { color: var(--sziv); animation-delay: .6s; margin-bottom: 10px; }
+  .ego:nth-child(4n+3) { color: #7fe3a6; animation-delay: 1.2s; margin-bottom: 14px; }
+  .ego:nth-child(4n)   { color: var(--ho); animation-delay: 1.8s; margin-bottom: 9px; }
+  @keyframes pislog { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+  /* hóesés */
+  .ho { position: fixed; top: -12px; border-radius: 50%; background: var(--ho); opacity: .85; pointer-events: none; z-index: 1; animation: esik linear infinite; }
+  @keyframes esik { to { transform: translate3d(var(--sodrodas), 110vh, 0); } }
+
+  main { position: relative; z-index: 2; min-height: 100%; display: grid; place-items: center; padding: 70px 20px 34px; }
+
+  /* a kártya egy nagy fehér kocka, csapokkal a tetején */
+  .kocka {
+    position: relative; width: min(100%, 420px); background: var(--ho); border-radius: 14px;
+    padding: 30px 24px 28px; text-align: center;
+    box-shadow: 0 10px 0 #e3d3c6, 0 22px 0 rgba(0,0,0,.22);
+  }
+  .kocka::before {
+    content: ""; position: absolute; left: 22px; right: 22px; top: -14px; height: 14px;
+    background: radial-gradient(ellipse at 50% 100%, var(--ho) 0 68%, transparent 70%) 0 0 / 52px 14px repeat-x;
+    background-position: center;
+  }
+  .lap { display: none; }
+  .lap.aktiv { display: block; animation: bepattan .35s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes bepattan { from { transform: translateY(14px) scale(.97); opacity: 0; } }
+
+  .keszlet { font-size: 1rem; font-weight: 700; color: var(--fenyo); margin: 0 0 4px; }
+  h1 { font-size: clamp(1.9rem, 8.4vw, 2.5rem); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.01em; }
+  .felvezetes { font-size: 1.05rem; margin: 0 0 6px; color: #6b3a44; }
+  .kerdes { font-size: clamp(2.3rem, 11vw, 3.2rem); line-height: 1.05; font-weight: 800; margin: 0 0 6px; color: var(--afonya); }
+  .kerdes.kicsi { font-size: clamp(1.7rem, 7.6vw, 2.2rem); margin-bottom: 14px; }
+  .megjegyzes { min-height: 1.5em; font-size: 1rem; margin: 0 0 18px; color: #6b3a44; }
+
+  .gombok { display: flex; gap: 14px; justify-content: center; align-items: flex-end; flex-wrap: wrap; }
+  /* LEGO-kocka gombok */
+  .gomb {
+    position: relative; font: inherit; font-weight: 800; font-size: 1.25rem; color: var(--tinta);
+    border: 0; border-radius: 8px; padding: 16px 26px; min-width: 124px; min-height: 58px; cursor: pointer;
+    background: var(--csibe); box-shadow: 0 7px 0 #c99a12; touch-action: manipulation;
+    transition: transform .08s, box-shadow .08s;
+  }
+  .gomb::before {
+    content: ""; position: absolute; left: 12px; right: 12px; top: -9px; height: 9px;
+    background: radial-gradient(ellipse at 50% 100%, currentColor 0 66%, transparent 68%) center / 34px 9px repeat-x;
+    color: var(--csibe);
+  }
+  .gomb:active { transform: translateY(5px); box-shadow: 0 2px 0 #c99a12; }
+  .gomb:focus-visible { outline: 4px solid var(--fenyo); outline-offset: 5px; }
+  .gomb.nem { background: #d9cfc8; box-shadow: 0 7px 0 #b3a69c; font-size: 1.05rem; min-width: 96px; min-height: 50px; padding: 12px 20px; }
+  .gomb.nem::before { color: #d9cfc8; }
+  .gomb.nem.menekul { position: fixed; z-index: 5; transition: left .22s cubic-bezier(.2,1.3,.4,1), top .22s cubic-bezier(.2,1.3,.4,1); }
+  .gomb.rozsaszin { background: var(--sziv); box-shadow: 0 7px 0 #d77fa3; }
+  .gomb.rozsaszin::before { color: var(--sziv); }
+  .gomb.rozsaszin:active { box-shadow: 0 2px 0 #d77fa3; }
+
+  /* csapokból kirakott szív */
+  .sziv { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; width: 154px; margin: 0 auto 16px; }
+  .sziv i { aspect-ratio: 1; border-radius: 50%; }
+  .sziv i.r { background: var(--sziv); box-shadow: inset 0 -3px 0 rgba(0,0,0,.13); }
+  .sziv i.p { background: #d4162c; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); }
+  .sziv.dobog { animation: dobog 1s ease-in-out infinite; }
+  @keyframes dobog { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.12); } 36% { transform: scale(1); } 52% { transform: scale(1.08); } }
+
+  .szeretlek { font-size: clamp(3rem, 15vw, 4.4rem); line-height: 1; font-weight: 800; margin: 0 0 16px; color: var(--afonya); }
+  .visszaszamlalo { font-size: 1.05rem; margin: 0 0 16px; color: #6b3a44; }
+  .visszaszamlalo b { display: inline-block; min-width: 1.2em; font-size: 1.5rem; color: var(--fenyo); font-variant-numeric: tabular-nums; }
+  a.most { color: var(--fenyo); font-weight: 700; font-size: 1rem; }
+
+  /* felszálló szívek az igen után */
+  .szivecske { position: fixed; bottom: -30px; font-size: 26px; pointer-events: none; z-index: 4; animation: felszall 2.6s ease-out forwards; }
+  @keyframes felszall { to { transform: translate3d(var(--sodrodas), -110vh, 0) rotate(var(--fordul)); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ho, .szivecske { display: none; }
+    .ego, .sziv.dobog, .lap.aktiv { animation: none; }
+    .gomb.nem.menekul { transition: none; }
+  }
+</style>
 </head>
 <body>
-<p>Az útmutató megnyitása…</p>
-<p><a href="LEGO-csibe-utmutato.pdf">LEGO csibe – építési útmutató (PDF)</a></p>
+<div class="egosor" aria-hidden="true">
+  <span class="ego"></span><span class="ego"></span><span class="ego"></span><span class="ego"></span><span class="ego"></span><span class="ego"></span><span class="ego"></span><span class="ego"></span><span class="ego"></span><span class="ego"></span><span class="ego"></span>
+</div>
+
+<main>
+  <div class="kocka">
+
+    <section class="lap aktiv" id="lap-kerdes" aria-live="polite">
+      <p class="keszlet">LEGO csibe</p>
+      <h1>Összerakási útmutató</h1>
+      <p class="felvezetes" id="felvezetes">Mielőtt kinyitod, egy kérdés:</p>
+      <p class="kerdes" id="kerdes">Szeretsz?</p>
+      <p class="megjegyzes" id="megjegyzes"></p>
+      <div class="gombok">
+        <button class="gomb" id="igen" type="button">Igen</button>
+        <button class="gomb nem" id="nem" type="button">Nem</button>
+      </div>
+    </section>
+
+    <section class="lap" id="lap-ki" aria-live="polite">
+      <div class="sziv" id="sziv1" aria-hidden="true"></div>
+      <p class="kerdes kicsi">Ki szereti jobban a másikat?</p>
+      <div class="gombok">
+        <button class="gomb rozsaszin" type="button" data-valasz="Bab 1">Bab 1</button>
+        <button class="gomb rozsaszin" type="button" data-valasz="Bab 2">Bab 2</button>
+      </div>
+    </section>
+
+    <section class="lap" id="lap-szeretlek" aria-live="assertive">
+      <div class="sziv dobog" id="sziv2" aria-hidden="true"></div>
+      <p class="szeretlek">Szeretlek</p>
+      <p class="visszaszamlalo">Az útmutató <b id="szam">5</b> másodperc múlva megnyílik.</p>
+      <a class="most" href="LEGO-csibe-utmutato.pdf">Megnyitás most</a>
+    </section>
+
+    <noscript><p><a href="LEGO-csibe-utmutato.pdf">Az útmutató megnyitása (PDF)</a></p></noscript>
+  </div>
+</main>
+
+<script>
+(function () {
+  var PDF = "LEGO-csibe-utmutato.pdf";
+  var nyugodt = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // csapokból kirakott szív: r = rózsaszín, p = piros közép (mint a csibe szíve)
+  var MINTA = [
+    ".rr.rr.",
+    "rrrrrrr",
+    "rrpprrr",
+    "rrpprrr",
+    ".rrrrr.",
+    "..rrr..",
+    "...r..."
+  ];
+  ["sziv1", "sziv2"].forEach(function (id) {
+    var el = $(id);
+    MINTA.join("").split("").forEach(function (c) {
+      var i = document.createElement("i");
+      if (c !== ".") i.className = c;
+      el.appendChild(i);
+    });
+  });
+
+  // hóesés
+  if (!nyugodt) {
+    for (var n = 0; n < 28; n++) {
+      var h = document.createElement("span");
+      var meret = 4 + Math.random() * 7;
+      h.className = "ho";
+      h.style.width = h.style.height = meret + "px";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.setProperty("--sodrodas", (Math.random() * 60 - 30) + "px");
+      h.style.animationDuration = (7 + Math.random() * 8) + "s";
+      h.style.animationDelay = (-Math.random() * 12) + "s";
+      document.body.appendChild(h);
+    }
+  }
+
+  function lapra(id) {
+    document.querySelectorAll(".lap").forEach(function (l) { l.classList.remove("aktiv"); });
+    $(id).classList.add("aktiv");
+  }
+
+  function szivek(db) {
+    if (nyugodt) return;
+    for (var k = 0; k < db; k++) {
+      var s = document.createElement("span");
+      s.className = "szivecske";
+      s.textContent = ["❤️", "💗", "💕"][k % 3];
+      s.style.left = (5 + Math.random() * 90) + "vw";
+      s.style.setProperty("--sodrodas", (Math.random() * 80 - 40) + "px");
+      s.style.setProperty("--fordul", (Math.random() * 60 - 30) + "deg");
+      s.style.animationDelay = (Math.random() * 0.6) + "s";
+      document.body.appendChild(s);
+      setTimeout(function (x) { x.remove(); }, 3600, s);
+    }
+  }
+
+  // --- 1. kérdés: Szeretsz?
+  var nem = $("nem"), igen = $("igen");
+  var nemek = 0, ugrasok = 0;
+  var SZOVEGEK = ["Ez a gomb ma nem működik.", "Majdnem!", "Próbáld a sárgát.", "Nem adja fel…", "A sárga gomb vár."];
+
+  function elugrik() {
+    var szel = window.innerWidth, mag = window.innerHeight;
+    var g = nem.getBoundingClientRect(), tilos = igen.getBoundingClientRect();
+    if (!nem.classList.contains("menekul")) {
+      // a helyén tartjuk a sort: a gomb onnan indul, ahol most van
+      nem.style.left = g.left + "px"; nem.style.top = g.top + "px";
+      nem.classList.add("menekul");
+      void nem.offsetWidth;
+    }
+    var x, y, proba = 0;
+    do {
+      x = 12 + Math.random() * (szel - g.width - 24);
+      y = 60 + Math.random() * (mag - g.height - 84);
+      proba++;
+    } while (proba < 40 && (
+      (x < tilos.right + 24 && x + g.width > tilos.left - 24 && y < tilos.bottom + 24 && y + g.height > tilos.top - 24) ||
+      (Math.abs(x - g.left) < 70 && Math.abs(y - g.top) < 70)
+    ));
+    nem.style.left = x + "px"; nem.style.top = y + "px";
+    $("megjegyzes").textContent = SZOVEGEK[ugrasok % SZOVEGEK.length];
+    ugrasok++;
+  }
+
+  nem.addEventListener("click", function (e) {
+    if (nemek === 0) {
+      nemek = 1;
+      $("felvezetes").textContent = "Hmm…";
+      $("kerdes").textContent = "Biztos?";
+      $("megjegyzes").textContent = "Szóval: szeretsz?";
+      return;
+    }
+    e.preventDefault();
+    elugrik();
+  });
+  // a második „nem” után a gomb már a közelítésre is elugrik
+  ["pointerdown", "pointerenter", "focus"].forEach(function (esemeny) {
+    nem.addEventListener(esemeny, function (e) {
+      if (nemek >= 1 && $("kerdes").textContent === "Biztos?" && nem.dataset.eles === "1") {
+        e.preventDefault();
+        elugrik();
+      }
+    });
+  });
+  // az élesítés külön lépés, hogy az első „Biztos?” kattintás még gombként működjön
+  nem.addEventListener("click", function () { if (nemek >= 1) setTimeout(function () { nem.dataset.eles = "1"; }, 0); });
+
+  igen.addEventListener("click", function () {
+    nem.style.display = "none";
+    szivek(14);
+    lapra("lap-ki");
+  });
+
+  // --- 2. kérdés: Ki szereti jobban a másikat?
+  document.querySelectorAll("[data-valasz]").forEach(function (g) {
+    g.addEventListener("click", function () {
+      lapra("lap-szeretlek");
+      szivek(22);
+      var hatra = 5, szam = $("szam");
+      var ora = setInterval(function () {
+        hatra--;
+        szam.textContent = Math.max(hatra, 0);
+        if (hatra <= 0) { clearInterval(ora); window.location.href = PDF; }
+      }, 1000);
+    });
+  });
+})();
+</script>
 </body>
 </html>
