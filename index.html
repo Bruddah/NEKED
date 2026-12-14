@@ -245,7 +245,7 @@
   nem.addEventListener("click", function (e) {
     if (nemek === 0) {
       nemek = 1;
-      $("felvezetes").textContent = "Hmm…";
+      $("felvezetes").style.display = "none";
       $("kerdes").textContent = "Biztos?";
       $("megjegyzes").textContent = "Szóval: szeretsz?";
       return;
