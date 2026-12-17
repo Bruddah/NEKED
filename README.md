@@ -1,6 +1,6 @@
 # Összerakási útmutató
 
-**[Az útmutató megnyitása PDF-ben (57 oldal)](https://bruddah.github.io/NEKED/utmutato.pdf)**
+**[Az útmutató megnyitása PDF-ben (66 oldal)](https://bruddah.github.io/NEKED/utmutato.pdf)**
 
 Az oldalak itt lejjebb képként is végignézhetők.
 
@@ -117,3 +117,21 @@ Az oldalak itt lejjebb képként is végignézhetők.
 ![56. oldal](oldalak/56.jpg)
 
 ![57. oldal](oldalak/57.jpg)
+
+![58. oldal](oldalak/58.jpg)
+
+![59. oldal](oldalak/59.jpg)
+
+![60. oldal](oldalak/60.jpg)
+
+![61. oldal](oldalak/61.jpg)
+
+![62. oldal](oldalak/62.jpg)
+
+![63. oldal](oldalak/63.jpg)
+
+![64. oldal](oldalak/64.jpg)
+
+![65. oldal](oldalak/65.jpg)
+
+![66. oldal](oldalak/66.jpg)
